@@ -1,0 +1,828 @@
+
+/* ========================================
+   1. STYLE GÉNÉRAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #100924;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* ========================================
+   2. HEADER ET NAVIGATION
+======================================== */
+
+header {
+    margin: 20px;
+    padding: 20px 6%;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #090b30, #301060, #57134f);
+    color: white;
+    overflow: hidden;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    padding: 0;
+}
+
+nav ul a {
+    color: white;
+    transition: color 0.3s;
+}
+
+nav ul a:hover {
+    color: #ec4899;
+}
+
+
+/* ========================================
+   3. BANNIÈRE PRINCIPALE
+======================================== */
+
+.banniere {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: 450px;
+}
+
+.texte-banniere,
+.image-banniere {
+    flex: 1;
+    min-width: 0;
+}
+
+.image-banniere img {
+    width: 100%;
+    border-radius: 20px;
+    transition: transform 0.5s;
+}
+
+.image-banniere img:hover {
+    transform: scale(1.04);
+}
+
+.surtitre {
+    color: #ec4899;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.texte-banniere h1 {
+    font-size: 50px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.texte-banniere h1 span {
+    color: #c084fc;
+}
+
+.texte-banniere p {
+    color: #d8cce8;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   4. BOUTONS
+======================================== */
+
+.bouton {
+    display: inline-block;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.bouton:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px #9333ea;
+}
+
+
+/* ========================================
+   5. PRÉSENTATION
+======================================== */
+
+#presentation {
+    padding: 70px 8%;
+    background-color: white;
+}
+
+.titre-section {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 40px;
+}
+
+.titre-section h2 {
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.titre-section p {
+    color: #64748b;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   6. TECHNOLOGIES RESPONSABLES
+======================================== */
+
+.technologies {
+    display: flex;
+    gap: 25px;
+    align-items: stretch;
+}
+
+.technologie {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    background-color: white;
+    border-radius: 20px;
+    border-top: 4px solid #9333ea;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.technologie:nth-child(2) {
+    border-top-color: #ec4899;
+}
+
+.technologie:nth-child(3) {
+    border-top-color: #06b6d4;
+}
+
+.technologie:hover {
+    transform: translateY(-8px);
+}
+
+.numero {
+    font-size: 40px;
+    font-weight: bold;
+    color: #9333ea;
+}
+
+.technologie h3 {
+    color: #301060;
+    font-size: 23px;
+}
+
+.technologie p {
+    color: #64748b;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   7. LISTE DES MÉTIERS
+======================================== */
+
+#metiers {
+    padding: 70px 8%;
+    background-color: #f7f5fc;
+}
+
+.metier {
+    display: flex;
+    align-items: stretch;
+    gap: 40px;
+    background-color: white;
+    padding: 30px;
+    margin-bottom: 40px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+/* Inverser les articles pairs */
+
+.metier:nth-of-type(even) {
+    flex-direction: row-reverse;
+}
+
+
+/* ========================================
+   8. IMAGES DES MÉTIERS
+======================================== */
+
+.image-metier {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    min-height: 300px;
+}
+
+.image-metier img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.image-metier img:hover {
+    transform: scale(1.08);
+}
+
+
+/* ========================================
+   9. CONTENU DES MÉTIERS
+======================================== */
+
+.contenu-metier {
+    flex: 1;
+    min-width: 0;
+}
+
+.etiquette {
+    display: inline-block;
+    background-color: #ede9fe;
+    color: #7c3aed;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-left: 15px;
+}
+
+.contenu-metier h3 {
+    font-size: 32px;
+    color: #301060;
+    margin: 15px 0;
+}
+
+.contenu-metier h4 {
+    color: #301060;
+    margin-bottom: 8px;
+}
+
+.contenu-metier p {
+    color: #64748b;
+    line-height: 1.8;
+}
+
+.liste-technologies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+}
+
+.liste-technologies li {
+    background-color: #ede9fe;
+    color: #7c3aed;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   10. SECTION VIDÉO
+======================================== */
+
+#video {
+    margin: 20px;
+    padding: 60px 8%;
+    background: linear-gradient(120deg, #090b30, #301060, #57134f);
+    color: white;
+    border-radius: 20px;
+}
+
+#video .titre-section p {
+    color: #d8cce8;
+}
+
+.video-conteneur {
+    max-width: 900px;
+    margin: auto;
+}
+
+.video-conteneur iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 20px;
+    background-color: #100924;
+}
+
+
+/* ========================================
+   11. NAVIGATION VERS LA PAGE SUIVANTE
+======================================== */
+
+.page-suivante {
+    text-align: center;
+    padding: 70px 8%;
+}
+
+.page-suivante h2 {
+    font-size: 36px;
+    color: #301060;
+}
+
+.page-suivante p {
+    color: #64748b;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   12. FOOTER
+======================================== */
+
+footer {
+    background-color: #100924;
+    color: white;
+    padding: 50px 8% 20px;
+}
+
+.footer-contenu {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.footer-marque {
+    flex: 2;
+}
+
+.footer-navigation,
+.footer-ressources {
+    flex: 1;
+}
+
+.footer-marque h2 {
+    color: #c084fc;
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+footer h3 {
+    color: white;
+    font-size: 18px;
+}
+
+footer p {
+    color: #d8cce8;
+    line-height: 1.6;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer li {
+    margin-bottom: 12px;
+}
+
+footer a {
+    color: #d8cce8;
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: #ec4899;
+}
+
+.footer-bas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #49365e;
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   13. ANIMATIONS
+======================================== */
+
+@keyframes apparitionGauche {
+
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes apparitionDroite {
+
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes apparitionHaut {
+
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes lumiere {
+
+    0%, 100% {
+        box-shadow: 0 0 5px #9333ea;
+    }
+
+    50% {
+        box-shadow: 0 0 25px #ec4899;
+    }
+}
+
+.texte-banniere {
+    animation: apparitionGauche 1.2s ease-out;
+}
+
+.image-banniere {
+    animation: apparitionDroite 1.2s ease-out;
+}
+
+header nav {
+    animation: apparitionHaut 0.8s ease-out;
+}
+
+.texte-banniere .bouton {
+    animation: lumiere 2s infinite;
+}
+
+
+/* ========================================
+   14. RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    header {
+        margin: 10px;
+    }
+
+    nav {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .banniere {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 0;
+    }
+
+    .texte-banniere h1 {
+        font-size: 34px;
+    }
+
+    #presentation,
+    #metiers {
+        padding: 40px 20px;
+    }
+
+    .titre-section h2 {
+        font-size: 28px;
+    }
+
+    .technologies {
+        flex-direction: column;
+    }
+
+    .technologie {
+        padding: 20px;
+    }
+
+    .metier,
+    .metier:nth-of-type(even) {
+        flex-direction: column;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .image-metier {
+        width: 100%;
+        min-height: 250px;
+    }
+
+    .contenu-metier h3 {
+        font-size: 26px;
+    }
+
+    #video {
+        margin: 10px;
+        padding: 40px 20px;
+    }
+
+    .page-suivante {
+        padding: 40px 20px;
+    }
+
+    .page-suivante h2 {
+        font-size: 28px;
+    }
+
+    .footer-contenu {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-bas {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
+/* ===== COUVERTURE VIDÉO INTERACTIVE ===== */
+
+#lecture-video {
+    display: none;
+}
+
+.couverture-video {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 20px;
+    cursor: pointer;
+    gap: 20px;
+}
+
+.couverture-video img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(40%);
+    transition: transform 0.5s;
+}
+
+.couverture-video:hover img {
+    transform: scale(1.05);
+}
+
+.titre-video,
+.play,
+.texte-play {
+    position: relative;
+    color: white;
+}
+
+.titre-video {
+    font-size: clamp(18px, 3vw, 32px);
+    font-weight: bold;
+    text-align: center;
+    padding: 0 15px;
+}
+
+.play {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    border: 2px solid white;
+    font-size: 30px;
+    transition: transform 0.3s;
+}
+
+.couverture-video:hover .play {
+    transform: scale(1.15);
+    box-shadow: 0 0 30px #ec4899;
+}
+
+.texte-play {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* Cacher la vidéo initialement */
+
+.video-conteneur iframe {
+    display: none;
+}
+
+/* Cacher la couverture après le clic */
+
+#lecture-video:checked ~ .couverture-video {
+    display: none;
+}
+
+/* Afficher la vidéo après le clic */
+
+#lecture-video:checked ~ iframe {
+    display: block;
+}
+.couverture-video img {
+    filter: none;
+}
+
+
+/* ========================================
+   SECTION COMPÉTENCES
+======================================== */
+
+#competences {
+    padding: 70px 8%;
+    background-color: white;
+}
+
+.grille-competences {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.competence {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #090b30, #301060);
+    color: white;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.competence:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.3);
+}
+
+.icone-competence {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: linear-gradient(90deg, #7c3aed, #ec4899);
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.competence h3 {
+    font-size: 23px;
+    margin: 20px 0 15px;
+}
+
+.competence p {
+    color: #d8cce8;
+    line-height: 1.8;
+}
+
+.competence:nth-child(even) {
+    background: linear-gradient(135deg, #301060, #57134f);
+}
+
+.competence::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -30px;
+    bottom: -30px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+
+/* COUVERTURE VIDÉO AVEC TEXTE */
+
+.couverture-video:has(.titre-video) img {
+    filter: brightness(40%);
+}
+
+
+/* RESPONSIVE COMPÉTENCES */
+
+@media (max-width: 1000px) {
+
+    .grille-competences {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    #competences {
+        padding: 40px 20px;
+    }
+
+    .grille-competences {
+        grid-template-columns: 1fr;
+    }
+
+}
+nav ul li a.actif {
+    color: #ec4899;
+    font-weight: bold;
+    border-bottom: 2px solid #ec4899;
+    padding-bottom: 8px;
+}
+.menu-secondaire {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: white;
+    justify-content: center;
+    padding: 10px 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.menu-secondaire ul {
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.menu-secondaire ul a {
+    color: #301060;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.menu-secondaire ul a:hover {
+    background-color: #301060;
+    color: white;
+}
+
+section[id], aside[id] {
+    scroll-margin-top: 120px;
+}
